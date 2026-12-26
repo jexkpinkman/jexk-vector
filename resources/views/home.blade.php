@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Vectora — Raster ke Vector</title>
-<meta name="description" content="Vectora by JexkCode. Ubah gambar jadi SVG tajam di ukuran berapa pun, dengan layer terpisah per warna.">
+<meta name="description" content="Vectora by JexkCode. Ubah gambar jadi SVG tajam di ukuran berapa pun, dengan layer terpisah per objek.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#050505;color:#f4f4f5;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .wrap{max-width:880px;margin:0 auto;padding:28px 18px 60px}
@@ -49,7 +49,7 @@ footer{margin-top:44px;color:#52525b;font-size:12px;letter-spacing:.14em;text-tr
     <a class="back" href="https://jexkcode.web.id">← Portfolio</a>
   </div>
   <h1>Raster jadi<br>vector.</h1>
-  <p class="sub">Upload logo atau ilustrasi, hasilnya SVG tajam di ukuran berapa pun dengan layer terpisah per warna — siap diedit atau dianimasikan per layer.</p>
+  <p class="sub">Upload logo atau ilustrasi, hasilnya SVG tajam di ukuran berapa pun dengan layer terpisah per objek — siap diedit atau dianimasikan per layer.</p>
 
   <div class="card">
     <div class="drop" id="drop">
@@ -74,17 +74,16 @@ footer{margin-top:44px;color:#52525b;font-size:12px;letter-spacing:.14em;text-tr
     </div>
     <div class="layers" id="layers"></div>
     <p class="meta" id="meta"></p>
-    <button class="btn" id="dlXmlRegions">Unduh XML Alight Motion — per area</button>
+    <button class="btn" id="dlXmlRegions">Unduh XML Alight Motion — per objek</button>
     <button class="btn dark" id="dlSvg">Unduh SVG Master</button>
-    <button class="btn dark" id="dlZip">Unduh ZIP Layer (PNG transparan + SVG per warna)</button>
-    <button class="btn dark" id="dlXml">Unduh XML Alight Motion — per warna</button>
-    <p class="note">Layer PNG dan SVG di dalam ZIP sejajar dalam satu kanvas, tinggal ditumpuk lalu dianimasikan per warna. Warna yang mirip otomatis digabung dan bintik kecil dibersihkan supaya hasilnya rapi.</p>
+    <button class="btn dark" id="dlZip">Unduh ZIP Layer (PNG transparan + SVG per objek)</button>
+    <p class="note">Tiap objek jadi layer sendiri, sama seperti hasil bot. Layer PNG dan SVG di dalam ZIP sejajar dalam satu kanvas, tinggal ditumpuk lalu dianimasikan per objek. Warna yang mirip otomatis digabung dan bintik kecil dibersihkan supaya hasilnya rapi.</p>
   </div>
 
   <footer>Vectora · by JexkCode</footer>
 </div>
 
-<script src="/js/vector-core.js?v=5"></script>
+<script src="/js/vector-core.js?v=7"></script>
 <script>
 (function () {
   var drop = document.getElementById('drop'), file = document.getElementById('file');
@@ -142,7 +141,7 @@ footer{margin-top:44px;color:#52525b;font-size:12px;letter-spacing:.14em;text-tr
     err.textContent = '';
     setTimeout(function () {
       try {
-        var scale = Math.min(1, 1080 / Math.max(bitmap.naturalWidth, bitmap.naturalHeight));
+        var scale = Math.min(4, 1600 / Math.max(bitmap.naturalWidth, bitmap.naturalHeight));
         var w = Math.max(1, Math.round(bitmap.naturalWidth * scale));
         var h = Math.max(1, Math.round(bitmap.naturalHeight * scale));
         var canvas = document.createElement('canvas');
@@ -150,24 +149,22 @@ footer{margin-top:44px;color:#52525b;font-size:12px;letter-spacing:.14em;text-tr
         var ctx = canvas.getContext('2d', { willReadFrequently: true });
         ctx.drawImage(bitmap, 0, 0, w, h);
         var data = ctx.getImageData(0, 0, w, h).data;
-        var nColors = autoColors ? detectColors(data) : Number(colors.value);
-        if (autoColors) colorsVal.textContent = 'Auto · ' + nColors;
+        var nColors = autoColors ? 8 : Number(colors.value);
         result = window.JexkVector.trace(data, w, h, nColors);
+        if (autoColors) colorsVal.textContent = 'Auto · ' + result.palette.length;
         document.getElementById('svgStage').innerHTML = window.JexkVector.masterSvg(result);
         var layers = document.getElementById('layers');
         layers.innerHTML = '';
-        result.layers.forEach(function (l) {
+        result.palette.forEach(function (p) {
           var chip = document.createElement('div');
           chip.className = 'chip';
-          chip.innerHTML = '<span class="sw" style="background:' + l.color + '"></span>' +
-            l.name + ' ' + l.color + ' · ' + l.regions + ' area';
+          chip.innerHTML = '<span class="sw" style="background:' + p.color + '"></span>' +
+            p.color + ' · ' + p.objects + ' objek';
           layers.appendChild(chip);
         });
-        var regions = result.layers.reduce(function (a, l) { return a + l.regions; }, 0);
         document.getElementById('meta').textContent =
-          result.layers.length + ' layer warna · ' + regions + ' area terdeteksi · kanvas ' + w + '×' + h + '.';
-        document.getElementById('dlXmlRegions').textContent = 'Unduh XML Alight Motion — per area (' + regions + ' layer)';
-        document.getElementById('dlXml').textContent = 'Unduh XML Alight Motion — per warna (' + result.layers.length + ' layer)';
+          result.palette.length + ' warna · ' + result.layers.length + ' layer objek · kanvas ' + w + '×' + h + '.';
+        document.getElementById('dlXmlRegions').textContent = 'Unduh XML Alight Motion — per objek (' + result.layers.length + ' layer)';
         resultBox.classList.remove('hidden');
       } catch (e) {
         err.textContent = 'Gagal mem-vector gambar: ' + e.message;
@@ -177,22 +174,6 @@ footer{margin-top:44px;color:#52525b;font-size:12px;letter-spacing:.14em;text-tr
     }, 30);
   }
 
-  function detectColors(data) {
-    var buckets = {}, total = 0;
-    for (var i = 0; i < data.length; i += 16) {
-      if (data[i + 3] < 128) continue;
-      var key = (data[i] >> 4) + ',' + (data[i + 1] >> 4) + ',' + (data[i + 2] >> 4);
-      buckets[key] = (buckets[key] || 0) + 1;
-      total++;
-    }
-    if (!total) return 8;
-    var counts = Object.keys(buckets).map(function (k) { return buckets[k]; }).sort(function (a, b) { return b - a; });
-    var covered = 0, n = 0;
-    while (n < counts.length && n < 16 && covered / total < 0.985 && counts[n] / total > 0.004) {
-      covered += counts[n]; n++;
-    }
-    return Math.max(2, Math.min(16, n || 2));
-  }
 
   function download(name, blob) {
     var a = document.createElement('a');
@@ -205,18 +186,15 @@ footer{margin-top:44px;color:#52525b;font-size:12px;letter-spacing:.14em;text-tr
   document.getElementById('dlSvg').addEventListener('click', function () {
     if (result) download(baseName + '.svg', new Blob([window.JexkVector.masterSvg(result)], { type: 'image/svg+xml' }));
   });
-  document.getElementById('dlXml').addEventListener('click', function () {
-    if (result) download('alight-motion-project.xml', new Blob([window.JexkVector.alightMotionXml(result)], { type: 'application/xml' }));
-  });
   document.getElementById('dlXmlRegions').addEventListener('click', function () {
-    if (result) download('alight-motion-per-area.xml', new Blob([window.JexkVector.alightMotionXmlRegions(result)], { type: 'application/xml' }));
+    if (result) download('alight-motion-project.xml', new Blob([window.JexkVector.alightMotionXml(result)], { type: 'application/xml' }));
   });
   document.getElementById('dlZip').addEventListener('click', function () {
     if (!result) return;
     var entries = [
       { name: 'vector.svg', data: enc.encode(window.JexkVector.masterSvg(result)) },
       { name: 'alight-motion-project.xml', data: enc.encode(window.JexkVector.alightMotionXml(result)) },
-      { name: 'README.txt', data: enc.encode('Vectora — layer per warna\n\n- vector.svg: hasil tracing lengkap, grup terpisah per warna.\n- layer-NN.svg: satu warna per file, bisa diedit.\n- layer-NN.png: PNG transparan sejajar satu kanvas untuk layer Alight Motion.\n- alight-motion-project.xml: scene XML untuk Alight Motion.\n') }
+      { name: 'README.txt', data: enc.encode('Vectora — layer per objek\n\n- vector.svg: hasil tracing lengkap, grup terpisah per objek.\n- layer-NN.svg: satu objek per file, bisa diedit.\n- layer-NN.png: PNG transparan sejajar satu kanvas untuk layer Alight Motion.\n- alight-motion-project.xml: scene XML untuk Alight Motion, satu layer per objek.\n') }
     ];
     var pending = result.layers.length;
     result.layers.forEach(function (layer) {
