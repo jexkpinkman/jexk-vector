@@ -84,7 +84,7 @@ footer{margin-top:44px;color:#52525b;font-size:12px;letter-spacing:.14em;text-tr
   <footer>Vectora · by JexkCode</footer>
 </div>
 
-<script src="/js/vector-core.js"></script>
+<script src="/js/vector-core.js?v=3"></script>
 <script>
 (function () {
   var drop = document.getElementById('drop'), file = document.getElementById('file');
