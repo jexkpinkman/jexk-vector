@@ -14,3 +14,7 @@ ditelusuri jadi path halus. Gambar tidak pernah meninggalkan browser.
 Dibangun dengan Laravel dan JavaScript. 
 
 Hasil paling bagus untuk logo dan ilustrasi warna rata.
+
+## Lisensi
+
+MIT — bebas dipakai, diubah, dan disebarkan.
