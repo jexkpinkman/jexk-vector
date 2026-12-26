@@ -1,22 +1,16 @@
 # Jexk Vector
 
-Web Laravel untuk mengubah gambar raster jadi vector, dari fitur `/vector` bot Obscura.
-Upload logo/ilustrasi, pilih jumlah warna 2–8, unduh:
+Ubah gambar raster jadi vector langsung dari browser. Upload logo atau
+ilustrasi, pilih jumlah warna 2–8, lalu unduh hasilnya:
 
-- **SVG master** — grup terpisah per warna
-- **ZIP layer** — PNG transparan sejajar + SVG per warna, siap ditumpuk/dianimasikan di Alight Motion
-- **XML Alight Motion** — scene path native eksperimental (belum diverifikasi di aplikasi)
+- **SVG master** — grup terpisah per warna, tajam di ukuran berapa pun
+- **ZIP layer** — PNG transparan sejajar + SVG per warna, siap ditumpuk dan dianimasikan
+- **XML Alight Motion** — scene path native eksperimental
 
-Tracing (k-means grouping warna + boundary tracing) jalan **di browser pengguna**
-(`public/js/vector-core.js`), jadi gambar tidak pernah diupload ke server dan
-hosting PHP biasa seperti InfinityFree cukup — tanpa Python/OpenCV.
-Laravel hanya menyajikan halaman. Gratis, tanpa login, tanpa database.
+Tracing jalan sepenuhnya di perangkat pengguna: warna dikelompokkan,
+warna mirip digabung, bintik kecil dibuang, dan tepian tiap layer
+ditelusuri jadi path halus. Gambar tidak pernah meninggalkan browser.
 
-Hasil paling bagus untuk logo/ilustrasi warna rata. Warna mirip otomatis digabung,
-bintik kecil dibuang, tepian dihaluskan.
+Dibangun dengan Laravel dan JavaScript. Tanpa login, tanpa database.
 
-## Deploy InfinityFree
-
-Paket `jexk-vector-htdocs.zip` diekstrak langsung di `/htdocs`
-(index.php + js/ di root, app Laravel di folder `laravel/` yang diblokir dari akses web).
-Tidak perlu database/migrasi. Sesuaikan `APP_URL` di `laravel/.env` dengan subdomain.
+Hasil paling bagus untuk logo dan ilustrasi warna rata.
