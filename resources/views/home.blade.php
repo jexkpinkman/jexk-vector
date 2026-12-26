@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Jexk Vector — Raster ke Vector</title>
-<meta name="description" content="Jexk Vector by JexkCode. Ubah gambar jadi SVG tajam di ukuran berapa pun, dengan layer terpisah per warna.">
+<title>Vectora — Raster ke Vector</title>
+<meta name="description" content="Vectora by JexkCode. Ubah gambar jadi SVG tajam di ukuran berapa pun, dengan layer terpisah per warna.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#050505;color:#f4f4f5;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .wrap{max-width:880px;margin:0 auto;padding:28px 18px 60px}
@@ -45,10 +45,10 @@ footer{margin-top:44px;color:#52525b;font-size:12px;letter-spacing:.14em;text-tr
 <body>
 <div class="wrap">
   <div class="brand">
-    <div class="logo">JEXK<span>VECTOR</span></div>
+    <div class="logo">VECTOR<span>A</span></div>
     <a class="back" href="https://jexkcode.web.id">← Portfolio</a>
   </div>
-  <h1>Gambar jadi<br>vector.</h1>
+  <h1>Raster jadi<br>vector.</h1>
   <p class="sub">Upload logo atau ilustrasi, hasilnya SVG tajam di ukuran berapa pun dengan layer terpisah per warna — siap diedit atau dianimasikan per layer.</p>
 
   <div class="card">
@@ -80,7 +80,7 @@ footer{margin-top:44px;color:#52525b;font-size:12px;letter-spacing:.14em;text-tr
     <p class="note">Layer PNG dan SVG di dalam ZIP sejajar dalam satu kanvas, tinggal ditumpuk lalu dianimasikan per warna. Warna yang mirip otomatis digabung dan bintik kecil dibersihkan supaya hasilnya rapi.</p>
   </div>
 
-  <footer>Jexk Vector · by JexkCode</footer>
+  <footer>Vectora · by JexkCode</footer>
 </div>
 
 <script src="/js/vector-core.js"></script>
@@ -210,7 +210,7 @@ footer{margin-top:44px;color:#52525b;font-size:12px;letter-spacing:.14em;text-tr
     var entries = [
       { name: 'vector.svg', data: enc.encode(window.JexkVector.masterSvg(result)) },
       { name: 'alight-motion-project.xml', data: enc.encode(window.JexkVector.alightMotionXml(result)) },
-      { name: 'README.txt', data: enc.encode('Jexk Vector — layer per warna\n\n- vector.svg: hasil tracing lengkap, grup terpisah per warna.\n- layer-NN.svg: satu warna per file, bisa diedit.\n- layer-NN.png: PNG transparan sejajar satu kanvas untuk layer Alight Motion.\n- alight-motion-project.xml: scene XML untuk Alight Motion.\n') }
+      { name: 'README.txt', data: enc.encode('Vectora — layer per warna\n\n- vector.svg: hasil tracing lengkap, grup terpisah per warna.\n- layer-NN.svg: satu warna per file, bisa diedit.\n- layer-NN.png: PNG transparan sejajar satu kanvas untuk layer Alight Motion.\n- alight-motion-project.xml: scene XML untuk Alight Motion.\n') }
     ];
     var pending = result.layers.length;
     result.layers.forEach(function (layer) {

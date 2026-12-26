@@ -1,4 +1,4 @@
-# Jexk Vector
+# Vectora
 
 Ubah gambar raster jadi vector langsung dari browser. Upload logo atau
 ilustrasi, pilih jumlah warna 2–8, lalu unduh hasilnya:
