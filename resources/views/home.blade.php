@@ -74,9 +74,9 @@ footer{margin-top:44px;color:#52525b;font-size:12px;letter-spacing:.14em;text-tr
     </div>
     <div class="layers" id="layers"></div>
     <p class="meta" id="meta"></p>
-    <button class="btn" id="dlSvg">Unduh SVG Master</button>
-    <button class="btn dark" id="dlZip">Unduh ZIP Layer (PNG transparan + SVG per warna)</button>
     <button class="btn" id="dlXmlRegions">Unduh XML Alight Motion — per area</button>
+    <button class="btn dark" id="dlSvg">Unduh SVG Master</button>
+    <button class="btn dark" id="dlZip">Unduh ZIP Layer (PNG transparan + SVG per warna)</button>
     <button class="btn dark" id="dlXml">Unduh XML Alight Motion — per warna</button>
     <p class="note">Layer PNG dan SVG di dalam ZIP sejajar dalam satu kanvas, tinggal ditumpuk lalu dianimasikan per warna. Warna yang mirip otomatis digabung dan bintik kecil dibersihkan supaya hasilnya rapi.</p>
   </div>
@@ -84,7 +84,7 @@ footer{margin-top:44px;color:#52525b;font-size:12px;letter-spacing:.14em;text-tr
   <footer>Vectora · by JexkCode</footer>
 </div>
 
-<script src="/js/vector-core.js?v=4"></script>
+<script src="/js/vector-core.js?v=5"></script>
 <script>
 (function () {
   var drop = document.getElementById('drop'), file = document.getElementById('file');
