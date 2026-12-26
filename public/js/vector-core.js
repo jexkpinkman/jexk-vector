@@ -129,7 +129,7 @@
 
   /* Small connected components join their dominant neighbour. */
   function absorbSpecks(labels, w, h) {
-    const minArea = Math.max(10, Math.floor(w * h * 0.00005));
+    const minArea = Math.max(16, Math.floor(w * h * 0.00012));
     const seen = new Uint8Array(w * h);
     for (let start = 0; start < w * h; start++) {
       if (labels[start] < 0 || seen[start]) continue;
@@ -342,7 +342,9 @@
         });
         if (best) best.holes.push(hole);
       });
+      const minRegion = Math.max(30, w * h * 0.00005);
       groups.forEach(g => {
+        if (Math.abs(g.outer.a) / 2 < minRegion) return;
         n++;
         const d = [g.outer].concat(g.holes).map(it => 'M ' + it.loop.map(pt => f1(pt[0] - w / 2) + ' ' + f1(pt[1] - h / 2)).join(' L ') + ' Z').join(' ');
         shapes.push(`  <shape id="1800000000000${String(n).padStart(2, '0')}" label="Vector ${n} ${layer.color}" startTime="0" endTime="3000" fillType="color" mediaFillMode="fill">\n    <transform><location value="${(w / 2).toFixed(2)},${(h / 2).toFixed(2)},0.000000" /></transform>\n    <fillColor value="#ff${layer.color.slice(1)}" />\n    <path d="${d}" />\n  </shape>`);
