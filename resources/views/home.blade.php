@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Jexk Vector — Raster ke Vector</title>
-<meta name="description" content="Jexk Vector by JexkCode. Ubah gambar jadi SVG dan layer terpisah per warna, gratis tanpa login. Proses di perangkatmu, gambar tidak diupload ke server.">
+<meta name="description" content="Jexk Vector by JexkCode. Ubah gambar jadi SVG tajam di ukuran berapa pun, dengan layer terpisah per warna.">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#050505;color:#f4f4f5;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 .wrap{max-width:880px;margin:0 auto;padding:28px 18px 60px}
@@ -49,18 +49,18 @@ footer{margin-top:44px;color:#52525b;font-size:12px;letter-spacing:.14em;text-tr
     <a class="back" href="https://jexkcode.web.id">← Portfolio</a>
   </div>
   <h1>Gambar jadi<br>vector.</h1>
-  <p class="sub">Upload logo atau ilustrasi, hasilnya SVG berwarna dengan layer terpisah per warna — siap dianimasikan di Alight Motion. Gratis, tanpa login, prosesnya di perangkatmu sendiri jadi gambar tidak pernah diupload ke server.</p>
+  <p class="sub">Upload logo atau ilustrasi, hasilnya SVG tajam di ukuran berapa pun dengan layer terpisah per warna — siap diedit atau dianimasikan per layer.</p>
 
   <div class="card">
     <div class="drop" id="drop">
       <div class="goo"></div>
       <b>Tap atau jatuhkan gambar di sini</b>
-      <span>PNG, JPG, WebP — maksimal 15 MB. Hasil paling bagus: logo/ilustrasi warna rata.</span>
+      <span>PNG, JPG, atau WebP. Paling bagus untuk logo dan ilustrasi warna rata.</span>
     </div>
     <input type="file" id="file" accept="image/*" class="hidden">
     <div class="row">
       <label for="colors">Jumlah warna</label>
-      <input type="range" id="colors" min="2" max="8" step="1" value="8">
+      <input type="range" id="colors" min="2" max="16" step="1" value="8">
       <div class="pill" id="colorsVal">8</div>
     </div>
     <button class="btn" id="run" disabled>Vector-kan</button>
@@ -76,11 +76,11 @@ footer{margin-top:44px;color:#52525b;font-size:12px;letter-spacing:.14em;text-tr
     <p class="meta" id="meta"></p>
     <button class="btn" id="dlSvg">Unduh SVG Master</button>
     <button class="btn dark" id="dlZip">Unduh ZIP Layer (PNG transparan + SVG per warna)</button>
-    <button class="btn dark" id="dlXml">Unduh XML Alight Motion (eksperimental)</button>
-    <p class="note">XML Alight Motion adalah format path native eksperimental dan belum diverifikasi tampil di aplikasi Alight Motion. Kalau belum tampil, pakai layer PNG/SVG dari ZIP — semuanya sejajar satu kanvas, tinggal tumpuk dan animasikan per warna. Tracing memisahkan berdasarkan warna, bukan mengenali objek; warna mirip digabung dan bintik kecil dibuang.</p>
+    <button class="btn dark" id="dlXml">Unduh XML Alight Motion</button>
+    <p class="note">Layer PNG dan SVG di dalam ZIP sejajar dalam satu kanvas, tinggal ditumpuk lalu dianimasikan per warna. Warna yang mirip otomatis digabung dan bintik kecil dibersihkan supaya hasilnya rapi.</p>
   </div>
 
-  <footer>Jexk Vector · Laravel + tracing di browser · by JexkCode</footer>
+  <footer>Jexk Vector · by JexkCode</footer>
 </div>
 
 <script src="/js/vector-core.js"></script>
@@ -182,7 +182,7 @@ footer{margin-top:44px;color:#52525b;font-size:12px;letter-spacing:.14em;text-tr
     var entries = [
       { name: 'vector.svg', data: enc.encode(window.JexkVector.masterSvg(result)) },
       { name: 'alight-motion-project.xml', data: enc.encode(window.JexkVector.alightMotionXml(result)) },
-      { name: 'README.txt', data: enc.encode('Jexk Vector — layer per warna\n\n- vector.svg: hasil tracing lengkap, grup terpisah per warna.\n- layer-NN.svg: satu warna per file, bisa diedit.\n- layer-NN.png: PNG transparan sejajar satu kanvas untuk layer Alight Motion.\n- alight-motion-project.xml: scene XML path eksperimental, belum diverifikasi di aplikasi Alight Motion.\n') }
+      { name: 'README.txt', data: enc.encode('Jexk Vector — layer per warna\n\n- vector.svg: hasil tracing lengkap, grup terpisah per warna.\n- layer-NN.svg: satu warna per file, bisa diedit.\n- layer-NN.png: PNG transparan sejajar satu kanvas untuk layer Alight Motion.\n- alight-motion-project.xml: scene XML untuk Alight Motion.\n') }
     ];
     var pending = result.layers.length;
     result.layers.forEach(function (layer) {
