@@ -60,8 +60,8 @@ footer{margin-top:44px;color:#52525b;font-size:12px;letter-spacing:.14em;text-tr
     <input type="file" id="file" accept="image/*" class="hidden">
     <div class="row">
       <label for="colors">Jumlah warna</label>
-      <input type="range" id="colors" min="2" max="16" step="1" value="8">
-      <div class="pill" id="colorsVal">8</div>
+      <input type="range" id="colors" min="2" max="16" step="1" value="8" disabled>
+      <div class="pill" id="colorsVal">Auto</div>
     </div>
     <button class="btn" id="run" disabled>Vector-kan</button>
     <div class="err" id="err"></div>
@@ -92,7 +92,16 @@ footer{margin-top:44px;color:#52525b;font-size:12px;letter-spacing:.14em;text-tr
   var resultBox = document.getElementById('result');
   var bitmap = null, result = null, baseName = 'vector';
 
-  colors.addEventListener('input', function () { colorsVal.textContent = colors.value; });
+  var autoColors = true;
+  colorsVal.style.cursor = 'pointer';
+  colorsVal.title = 'Tap untuk ganti Auto / manual';
+  colorsVal.addEventListener('click', function () {
+    autoColors = !autoColors;
+    colors.disabled = autoColors;
+    colorsVal.textContent = autoColors ? 'Auto' : colors.value;
+    if (bitmap) process();
+  });
+  colors.addEventListener('input', function () { if (!autoColors) colorsVal.textContent = colors.value; });
   drop.addEventListener('click', function () { file.click(); });
   ['dragover', 'dragenter'].forEach(function (e) {
     drop.addEventListener(e, function (ev) { ev.preventDefault(); drop.classList.add('over'); });
@@ -140,7 +149,9 @@ footer{margin-top:44px;color:#52525b;font-size:12px;letter-spacing:.14em;text-tr
         var ctx = canvas.getContext('2d', { willReadFrequently: true });
         ctx.drawImage(bitmap, 0, 0, w, h);
         var data = ctx.getImageData(0, 0, w, h).data;
-        result = window.JexkVector.trace(data, w, h, Number(colors.value));
+        var nColors = autoColors ? detectColors(data) : Number(colors.value);
+        if (autoColors) colorsVal.textContent = 'Auto · ' + nColors;
+        result = window.JexkVector.trace(data, w, h, nColors);
         document.getElementById('svgStage').innerHTML = window.JexkVector.masterSvg(result);
         var layers = document.getElementById('layers');
         layers.innerHTML = '';
@@ -161,6 +172,23 @@ footer{margin-top:44px;color:#52525b;font-size:12px;letter-spacing:.14em;text-tr
       run.disabled = false;
       run.textContent = 'Vector-kan';
     }, 30);
+  }
+
+  function detectColors(data) {
+    var buckets = {}, total = 0;
+    for (var i = 0; i < data.length; i += 16) {
+      if (data[i + 3] < 128) continue;
+      var key = (data[i] >> 4) + ',' + (data[i + 1] >> 4) + ',' + (data[i + 2] >> 4);
+      buckets[key] = (buckets[key] || 0) + 1;
+      total++;
+    }
+    if (!total) return 8;
+    var counts = Object.keys(buckets).map(function (k) { return buckets[k]; }).sort(function (a, b) { return b - a; });
+    var covered = 0, n = 0;
+    while (n < counts.length && n < 16 && covered / total < 0.985 && counts[n] / total > 0.004) {
+      covered += counts[n]; n++;
+    }
+    return Math.max(2, Math.min(16, n || 2));
   }
 
   function download(name, blob) {
