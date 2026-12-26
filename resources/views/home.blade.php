@@ -141,7 +141,7 @@ footer{margin-top:44px;color:#52525b;font-size:12px;letter-spacing:.14em;text-tr
     err.textContent = '';
     setTimeout(function () {
       try {
-        var scale = Math.min(1, 720 / Math.max(bitmap.naturalWidth, bitmap.naturalHeight));
+        var scale = Math.min(1, 1080 / Math.max(bitmap.naturalWidth, bitmap.naturalHeight));
         var w = Math.max(1, Math.round(bitmap.naturalWidth * scale));
         var h = Math.max(1, Math.round(bitmap.naturalHeight * scale));
         var canvas = document.createElement('canvas');

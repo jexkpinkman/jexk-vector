@@ -121,7 +121,7 @@
       }
       let best = src[i], bc = 0;
       counts.forEach((c, l) => { if (c > bc) { bc = c; best = l; } });
-      labels[i] = best;
+      if (bc >= 7) labels[i] = best;
     }
     absorbSpecks(labels, w, h);
     return labels;
@@ -270,7 +270,7 @@
   const hex = c => '#' + c.map(v => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
 
   function trace(rgba, w, h, maxColors) {
-    maxColors = Math.max(2, Math.min(8, maxColors | 0 || 8));
+    maxColors = Math.max(2, Math.min(16, maxColors | 0 || 8));
     const centers = detectColors(rgba, w, h, maxColors);
     const labels = segment(rgba, w, h, centers);
     const counts = centers.map(() => 0);
@@ -279,11 +279,11 @@
       .sort((a, b) => counts[b] - counts[a]); // largest region at the bottom
     const layers = order.map((ci, pos) => {
       const loops = traceLoops(labels, w, h, ci)
-        .map(loop => simplifyClosed(loop, Math.max(1, Math.max(w, h) / 700)))
+        .map(loop => simplifyClosed(loop, Math.max(0.45, Math.min(0.8, Math.max(w, h) / 1600))))
         .filter(loop => loop.length >= 3);
       const color = hex(centers[ci]);
       const name = 'layer-' + String(pos + 1).padStart(2, '0');
-      const path = loops.map(loop => loopToPath(loop, 0, 0, false)).join(' ');
+      const path = loops.map(loop => 'M ' + loop.map(pt => f1(pt[0]) + ' ' + f1(pt[1])).join(' L ') + ' Z').join(' ');
       return { name, color, center: centers[ci], index: ci, regions: loops.length, loops, path };
     }).filter(l => l.regions > 0);
     return { width: w, height: h, labels, layers };
