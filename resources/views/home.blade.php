@@ -76,7 +76,8 @@ footer{margin-top:44px;color:#52525b;font-size:12px;letter-spacing:.14em;text-tr
     <p class="meta" id="meta"></p>
     <button class="btn" id="dlSvg">Unduh SVG Master</button>
     <button class="btn dark" id="dlZip">Unduh ZIP Layer (PNG transparan + SVG per warna)</button>
-    <button class="btn dark" id="dlXml">Unduh XML Alight Motion</button>
+    <button class="btn dark" id="dlXml">Unduh XML Alight Motion (per warna)</button>
+    <button class="btn dark" id="dlXmlRegions">Unduh XML Alight Motion (per area)</button>
     <p class="note">Layer PNG dan SVG di dalam ZIP sejajar dalam satu kanvas, tinggal ditumpuk lalu dianimasikan per warna. Warna yang mirip otomatis digabung dan bintik kecil dibersihkan supaya hasilnya rapi.</p>
   </div>
 
@@ -204,6 +205,9 @@ footer{margin-top:44px;color:#52525b;font-size:12px;letter-spacing:.14em;text-tr
   });
   document.getElementById('dlXml').addEventListener('click', function () {
     if (result) download('alight-motion-project.xml', new Blob([window.JexkVector.alightMotionXml(result)], { type: 'application/xml' }));
+  });
+  document.getElementById('dlXmlRegions').addEventListener('click', function () {
+    if (result) download('alight-motion-per-area.xml', new Blob([window.JexkVector.alightMotionXmlRegions(result)], { type: 'application/xml' }));
   });
   document.getElementById('dlZip').addEventListener('click', function () {
     if (!result) return;
