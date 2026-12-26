@@ -76,15 +76,15 @@ footer{margin-top:44px;color:#52525b;font-size:12px;letter-spacing:.14em;text-tr
     <p class="meta" id="meta"></p>
     <button class="btn" id="dlSvg">Unduh SVG Master</button>
     <button class="btn dark" id="dlZip">Unduh ZIP Layer (PNG transparan + SVG per warna)</button>
-    <button class="btn dark" id="dlXml">Unduh XML Alight Motion (per warna)</button>
-    <button class="btn dark" id="dlXmlRegions">Unduh XML Alight Motion (per area)</button>
+    <button class="btn" id="dlXmlRegions">Unduh XML Alight Motion — per area</button>
+    <button class="btn dark" id="dlXml">Unduh XML Alight Motion — per warna</button>
     <p class="note">Layer PNG dan SVG di dalam ZIP sejajar dalam satu kanvas, tinggal ditumpuk lalu dianimasikan per warna. Warna yang mirip otomatis digabung dan bintik kecil dibersihkan supaya hasilnya rapi.</p>
   </div>
 
   <footer>Vectora · by JexkCode</footer>
 </div>
 
-<script src="/js/vector-core.js?v=3"></script>
+<script src="/js/vector-core.js?v=4"></script>
 <script>
 (function () {
   var drop = document.getElementById('drop'), file = document.getElementById('file');
@@ -166,6 +166,8 @@ footer{margin-top:44px;color:#52525b;font-size:12px;letter-spacing:.14em;text-tr
         var regions = result.layers.reduce(function (a, l) { return a + l.regions; }, 0);
         document.getElementById('meta').textContent =
           result.layers.length + ' layer warna · ' + regions + ' area terdeteksi · kanvas ' + w + '×' + h + '.';
+        document.getElementById('dlXmlRegions').textContent = 'Unduh XML Alight Motion — per area (' + regions + ' layer)';
+        document.getElementById('dlXml').textContent = 'Unduh XML Alight Motion — per warna (' + result.layers.length + ' layer)';
         resultBox.classList.remove('hidden');
       } catch (e) {
         err.textContent = 'Gagal mem-vector gambar: ' + e.message;
